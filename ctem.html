@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTEM 2026 - O Futuro da Medicina</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'ctem-dark': '#0B1447',
+              'ctem-blue': '#194F89',
+              'ctem-orange': '#E97A3F',
+              'ctem-turquoise': '#76D5D1',
+              'ctem-navy-light': '#1e2b6e',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              montserrat: ['Montserrat', 'sans-serif'],
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'reveal': 'reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'glow': 'glow 3s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+              },
+              reveal: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(233, 122, 63, 0.3)' },
+                '50%': { boxShadow: '0 0 40px rgba(233, 122, 63, 0.6)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body {
+        background-color: #0B1447;
+        color: white;
+        overflow-x: hidden;
+      }
+      
+      /* Glassmorphism Classes */
+      .glass-premium {
+        background: rgba(11, 20, 71, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(233, 122, 63, 0.2);
+      }
+      
+      .glass-light {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-orange {
+        background: rgba(233, 122, 63, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(233, 122, 63, 0.3);
+      }
+
+      .text-glow-orange {
+        text-shadow: 0 0 15px rgba(233, 122, 63, 0.5);
+      }
+
+      /* Scroll Reveal */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-on-scroll.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes pulse-orange {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 122, 63, 0.7); }
+        70% { transform: scale(1.03); box-shadow: 0 0 0 20px rgba(233, 122, 63, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 122, 63, 0); }
+      }
+      .btn-pulsing-orange {
+        animation: pulse-orange 2s infinite;
+      }
+
+      .bg-grid {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(233, 122, 63, 0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(233, 122, 63, 0.05) 1px, transparent 1px);
+      }
+
+      /* Modal Specific Styles */
+      .modal-backdrop {
+        background: rgba(11, 20, 71, 0.85);
+        backdrop-filter: blur(8px);
+      }
+    </style>
+</head>
+<body class="selection:bg-ctem-turquoise selection:text-ctem-dark">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-8">
+      <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+        <div class="flex items-center gap-4 group cursor-pointer">
+          <div class="bg-gradient-to-br from-ctem-orange to-[#ff9b64] w-12 h-12 rounded-2xl flex items-center justify-center font-montserrat font-black text-white text-2xl shadow-lg shadow-ctem-orange/20 group-hover:rotate-12 transition-transform">
+            C
+          </div>
+          <div class="flex flex-col">
+            <span class="font-montserrat font-black text-xl tracking-tighter leading-none">CTEM 2026</span>
+            <span class="text-ctem-turquoise text-[10px] font-black uppercase tracking-[0.3em] mt-1">Tocantins</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-6 md:gap-12">
+          <div class="hidden lg:flex gap-10 text-[10px] font-black uppercase tracking-[0.3em]">
+            <a href="#offer" class="text-white hover:text-ctem-orange transition-colors">Vagas</a>
+            <a href="#local" class="text-white hover:text-ctem-orange transition-colors">Local</a>
+            <a href="#scientific" class="text-white hover:text-ctem-orange transition-colors">Científico</a>
+          </div>
+          <a href="#offer" class="bg-ctem-orange text-white px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-ctem-orange/20">
+            Inscrever-se
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-ctem-dark">
+      <div class="absolute inset-0 bg-grid z-0"></div>
+      <div class="absolute top-1/4 -right-20 w-96 h-96 bg-ctem-orange/10 blur-[120px] rounded-full animate-pulse"></div>
+      <div class="absolute bottom-1/4 -left-20 w-80 h-80 bg-ctem-turquoise/10 blur-[100px] rounded-full animate-float"></div>
+      
+      <div class="absolute inset-0 z-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=2070')"></div>
+      <div class="absolute inset-0 z-0 bg-gradient-to-b from-ctem-dark via-transparent to-ctem-dark"></div>
+
+      <div class="container mx-auto px-4 md:px-8 relative z-10 text-center md:text-left">
+        <div class="max-w-5xl mx-auto md:mx-0 reveal-on-scroll">
+          <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-orange border border-ctem-orange/40 text-ctem-orange font-bold text-xs uppercase tracking-widest mb-8 animate-glow">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ctem-orange opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-ctem-orange"></span>
+            </span>
+            📍 PALMAS, TOCANTINS • NOV 2026
+          </div>
+          
+          <h1 class="font-montserrat text-5xl md:text-8xl font-black text-white leading-[0.95] mb-8 uppercase tracking-tighter">
+            A Revolução da <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ctem-turquoise via-ctem-orange to-ctem-turquoise bg-[length:200%_auto] text-glow-orange">Medicina</span> <br/>
+            Chegou ao Tocantins.
+          </h1>
+          
+          <p class="text-xl md:text-2xl text-blue-100/80 mb-12 max-w-3xl leading-relaxed font-light">
+            O ensino tradicional já não é suficiente. Junte-se à <span class="text-ctem-orange font-semibold">nova geração de médicos líderes</span> no maior encontro científico do estado. Garanta seu certificado, amplie seu networking e domine o futuro da profissão.
+          </p>
+
+          <div class="flex flex-col md:flex-row items-center gap-10">
+            <a href="#offer" class="w-full md:w-auto px-12 py-6 bg-ctem-turquoise text-ctem-blue font-black text-xl rounded-2xl transition-all hover:scale-105 hover:bg-white active:scale-95 shadow-2xl shadow-ctem-turquoise/20 uppercase tracking-widest text-center">
+              Garantir Minha Vaga
+            </a>
+
+            <div class="flex flex-col items-center md:items-start glass-light p-4 rounded-2xl border border-white/5 px-8">
+              <span class="text-ctem-orange text-[10px] font-black uppercase tracking-[0.3em] mb-3">Virada de Lote em:</span>
+              <div class="flex gap-6 font-montserrat">
+                <div class="flex flex-col items-center">
+                  <span id="days" class="text-3xl font-black text-white leading-none tracking-tighter">00</span>
+                  <span class="text-[10px] text-ctem-turquoise font-bold uppercase mt-1">Dias</span>
+                </div>
+                <span class="text-2xl text-ctem-orange/50 font-black">:</span>
+                <div class="flex flex-col items-center">
+                  <span id="hours" class="text-3xl font-black text-white leading-none tracking-tighter">00</span>
+                  <span class="text-[10px] text-ctem-turquoise font-bold uppercase mt-1">Horas</span>
+                </div>
+                <span class="text-2xl text-ctem-orange/50 font-black">:</span>
+                <div class="flex flex-col items-center">
+                  <span id="minutes" class="text-3xl font-black text-white leading-none tracking-tighter">00</span>
+                  <span class="text-[10px] text-ctem-turquoise font-bold uppercase mt-1">Mins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 hover:opacity-100 transition-opacity cursor-pointer">
+        <span class="text-[10px] uppercase font-black tracking-widest">Descubra mais</span>
+        <div class="w-6 h-10 border-2 border-ctem-orange rounded-full flex justify-center p-1">
+          <div class="w-1 h-2 bg-ctem-orange rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO SECTION -->
+    <section class="py-32 bg-white text-ctem-dark overflow-hidden relative">
+      <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-ctem-dark to-transparent opacity-5"></div>
+      <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-20">
+          <div class="lg:w-3/5 space-y-10 reveal-on-scroll">
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 bg-ctem-blue/5 text-ctem-blue font-black tracking-[0.3em] text-[10px] uppercase rounded-md mb-2">
+                O Maior Congresso Médico do Norte do Brasil
+              </div>
+              <h2 class="font-montserrat text-4xl md:text-6xl font-black leading-[1.1] text-ctem-dark tracking-tighter uppercase">
+                Não é apenas um congresso.<br/>É o seu <span class="text-ctem-orange relative italic">diferencial competitivo<span class="absolute bottom-0 left-0 w-full h-3 bg-ctem-orange/20 -z-10"></span></span>.
+              </h2>
+            </div>
+            
+            <div class="space-y-8 text-xl text-slate-500 leading-relaxed font-light">
+              <p>O mercado médico está saturado de diplomas, mas carente de excelência. Enquanto faculdades novas abrem todos os dias com performance questionável, a exigência do mercado e das residências só aumenta.</p>
+              <div class="p-8 border-l-4 border-ctem-orange bg-slate-50 rounded-r-2xl">
+                <p class="font-bold text-ctem-dark text-2xl italic">"O CTEM 2026 foi desenhado para ser o divisor de águas na sua formação. É o portal onde a tecnologia, a inovação e a ciência se encontram para transformar a forma como a medicina é praticada."</p>
+              </div>
+              <p>Reunimos no Capim Dourado Shopping os palestrantes mais renownados do Brasil. Você terá acesso ao que há de mais avançado em tecnologia médica sem precisar sair de Palmas.</p>
+              <p class="text-ctem-blue font-black uppercase tracking-tight flex items-center gap-4">
+                <span class="w-12 h-[2px] bg-ctem-orange"></span>
+                Esteja preparado para enfrentar o mercado. Esteja na linha de frente.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:w-2/5 relative reveal-on-scroll">
+            <div class="absolute -inset-8 bg-ctem-orange/10 rounded-full blur-3xl opacity-50 animate-pulse"></div>
+            <div class="relative z-10 rounded-3xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(11,20,71,0.2)]">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71f1536783?auto=format&fit=crop&q=80&w=1200" alt="Estudante de medicina" class="w-full h-[600px] object-cover hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-ctem-dark/40 to-transparent"></div>
+            </div>
+            
+            <div class="absolute -bottom-8 -left-12 z-20 glass-premium p-8 rounded-[2rem] shadow-2xl flex items-center gap-5 border border-ctem-orange/20 animate-float">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ctem-orange to-[#ff9b64] flex items-center justify-center text-white shadow-lg">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/></svg>
+              </div>
+              <div>
+                <p class="text-white font-black text-xl leading-none">Certificado</p>
+                <p class="text-ctem-orange/80 text-xs font-bold uppercase mt-2 tracking-widest">Válido em todo Brasil</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL SECTION -->
+    <section id="local" class="relative py-32 overflow-hidden bg-ctem-dark group">
+      <div class="absolute inset-0 opacity-30 transition-transform duration-[8000ms] group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&q=80&w=2070'); background-size: cover; background-position: center;"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-ctem-dark via-ctem-dark/80 to-ctem-dark"></div>
+      <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto text-center mb-20 reveal-on-scroll">
+          <h2 class="font-montserrat text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter uppercase leading-none">
+            Infraestrutura de Elite para um Conteúdo de Ponta
+          </h2>
+          <p class="text-xl text-blue-100/60 max-w-2xl mx-auto font-light">
+            Conforto, segurança e acessibilidade. O evento acontece no coração de Palmas, proporcionando uma experiência imersiva única.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 reveal-on-scroll">
+          <div class="glass-premium p-10 rounded-[2.5rem] border border-ctem-orange/10 flex flex-col md:flex-row items-center gap-8 group hover:border-ctem-orange/40 transition-all duration-500">
+            <div class="bg-ctem-orange/20 p-6 rounded-3xl group-hover:bg-ctem-orange group-hover:text-white transition-all duration-500 text-ctem-orange">
+              <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-ctem-orange font-black uppercase text-xs tracking-[0.3em] mb-2">Localização Estratégica</p>
+              <h3 class="text-white font-black text-3xl mb-1 tracking-tight">Capim Dourado Shopping</h3>
+              <p class="text-blue-100/40 text-sm font-bold uppercase tracking-widest">Palmas / Tocantins</p>
+            </div>
+          </div>
+          
+          <div class="glass-premium p-10 rounded-[2.5rem] border border-ctem-turquoise/10 flex flex-col md:flex-row items-center gap-8 group hover:border-ctem-turquoise/40 transition-all duration-500">
+            <div class="bg-ctem-turquoise/20 p-6 rounded-3xl group-hover:bg-ctem-turquoise group-hover:text-ctem-blue transition-all duration-500 text-ctem-turquoise">
+              <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-ctem-turquoise font-black uppercase text-xs tracking-[0.3em] mb-2">Reserve sua Agenda</p>
+              <h3 class="text-white font-black text-3xl mb-1 tracking-tight">06, 07 e 08 de Novembro</h3>
+              <p class="text-blue-100/40 text-sm font-bold uppercase tracking-widest">Sexta a Domingo • 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER SECTION -->
+    <section id="offer" class="py-32 bg-ctem-navy-light relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-ctem-orange/10 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-ctem-turquoise/5 blur-[120px] rounded-full"></div>
+      
+      <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto text-center mb-20 reveal-on-scroll">
+          <h2 class="font-montserrat text-4xl md:text-7xl font-black text-white mb-6 uppercase tracking-tighter leading-none">
+            Acesso Exclusivo:<br/><span class="text-ctem-orange">Lote Promocional</span>
+          </h2>
+          <p class="text-blue-100/70 font-medium text-xl max-w-2xl mx-auto italic">Sua aprovação na residência começa com as escolhas que você faz hoje.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto reveal-on-scroll">
+          <div class="glass-premium rounded-[3rem] p-10 md:p-20 border-2 border-ctem-orange/30 shadow-[0_0_80px_rgba(233,122,63,0.15)] relative overflow-hidden group hover:border-ctem-orange transition-all duration-700">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-gradient-to-r from-ctem-orange to-[#ff9b64] text-white px-10 py-3 rounded-b-3xl font-black text-xs uppercase tracking-[0.3em] shadow-xl">
+              Lote de Lançamento
+            </div>
+
+            <div class="space-y-10 mb-16">
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-ctem-orange to-[#ff9b64] flex items-center justify-center text-white shadow-lg">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-black text-2xl tracking-tight mb-1">Full Pass CTEM</h3>
+                  <p class="text-blue-100/50 text-base leading-relaxed">Acesso total aos 3 dias de imersão presencial e palestras.</p>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-ctem-orange to-[#ff9b64] flex items-center justify-center text-white shadow-lg">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-black text-2xl tracking-tight mb-1">Certificado Validado</h3>
+                  <p class="text-blue-100/50 text-base leading-relaxed">Horas extracurriculares essenciais para a Residência Médica.</p>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-ctem-orange to-[#ff9b64] flex items-center justify-center text-white shadow-lg">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-black text-2xl tracking-tight mb-1">Networking High-Level</h3>
+                  <p class="text-blue-100/50 text-base leading-relaxed">Conexão direta com palestrantes e alunos de todo o Brasil.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-orange rounded-3xl p-8 border border-ctem-orange/30 mb-16 flex flex-col sm:flex-row items-center gap-6 group hover:bg-ctem-orange/20 transition-colors">
+              <div class="text-6xl animate-bounce">🎁</div>
+              <div class="text-center sm:text-left">
+                <h4 class="text-ctem-orange font-black uppercase text-xs tracking-[0.4em] mb-2">Super Bônus</h4>
+                <p class="text-white font-black text-2xl leading-none">KIT CONGRESSISTA EXCLUSIVO</p>
+                <p class="text-blue-100/40 text-sm mt-3 font-medium">Pasta, Bloco, Caneta Premium e Brindes exclusivos dos patrocinadores.</p>
+              </div>
+            </div>
+
+            <div class="text-center relative">
+              <p class="text-white/30 line-through text-2xl font-bold mb-4">De R$ 497,00</p>
+              <div class="flex items-center justify-center gap-4 mb-8">
+                <span class="text-3xl font-black text-ctem-orange mt-4 uppercase tracking-tighter">por apenas</span>
+                <div class="flex items-baseline">
+                  <span class="text-4xl font-black text-white mr-2">R$</span>
+                  <span class="text-9xl font-black text-white tracking-tighter leading-none text-glow-orange">179</span>
+                  <span class="text-3xl font-black text-white">,00</span>
+                </div>
+              </div>
+              <p class="text-ctem-turquoise font-black text-sm mb-12 uppercase tracking-[0.2em]">Pagamento Facilitado: Pix, Boleto ou Cartão</p>
+              
+              <button class="w-full py-8 bg-ctem-orange text-white font-black text-2xl rounded-3xl btn-pulsing-orange hover:scale-[1.03] transition-all uppercase shadow-[0_20px_40px_rgba(233,122,63,0.4)] tracking-widest relative overflow-hidden">
+                Quero Meu Kit e Meu Ingresso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOPS -->
+    <section class="py-32 bg-slate-50 text-ctem-dark relative overflow-hidden">
+      <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="text-center mb-20 reveal-on-scroll">
+          <div class="text-ctem-orange font-black text-xs uppercase tracking-[0.4em] mb-4">Vivência Clínica</div>
+          <h2 class="font-montserrat text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter leading-none">
+            Da Teoria à Prática:<br/><span class="text-ctem-blue">Domine a Técnica</span>
+          </h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-xl font-light">A medicina se aprende fazendo. Participe de workshops e simulações que elevarão sua confiança técnica.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
+          <div class="reveal-on-scroll group bg-white p-12 rounded-[2.5rem] shadow-[0_20px_50px_rgba(11,20,71,0.05)] border border-slate-100 hover:border-ctem-orange/50 transition-all duration-500 hover:-translate-y-2">
+            <div class="text-6xl mb-8 group-hover:scale-125 transition-transform duration-500 block h-16">🩺</div>
+            <h3 class="text-2xl font-black mb-4 tracking-tight uppercase">Simulação Realística</h3>
+            <p class="text-slate-500 leading-relaxed font-light">Treinamento prático imersivo com equipamentos de alta tecnologia.</p>
+            <div class="mt-8 h-1 w-0 bg-ctem-orange group-hover:w-full transition-all duration-500 rounded-full"></div>
+          </div>
+          <div class="reveal-on-scroll group bg-white p-12 rounded-[2.5rem] shadow-[0_20px_50px_rgba(11,20,71,0.05)] border border-slate-100 hover:border-ctem-orange/50 transition-all duration-500 hover:-translate-y-2">
+            <div class="text-6xl mb-8 group-hover:scale-125 transition-transform duration-500 block h-16">🚑</div>
+            <h3 class="text-2xl font-black mb-4 tracking-tight uppercase">Emergências Médicas</h3>
+            <p class="text-slate-500 leading-relaxed font-light">Domine protocolos de trauma e suporte avançado de vida sob pressão.</p>
+            <div class="mt-8 h-1 w-0 bg-ctem-orange group-hover:w-full transition-all duration-500 rounded-full"></div>
+          </div>
+          <div class="reveal-on-scroll group bg-white p-12 rounded-[2.5rem] shadow-[0_20px_50px_rgba(11,20,71,0.05)] border border-slate-100 hover:border-ctem-orange/50 transition-all duration-500 hover:-translate-y-2">
+            <div class="text-6xl mb-8 group-hover:scale-125 transition-transform duration-500 block h-16">💉</div>
+            <h3 class="text-2xl font-black mb-4 tracking-tight uppercase">Suturas e Procedimentos</h3>
+            <p class="text-slate-500 leading-relaxed font-light">Aperfeiçoamento de técnicas cirúrgicas invasivas essenciais no dia a dia.</p>
+            <div class="mt-8 h-1 w-0 bg-ctem-orange group-hover:w-full transition-all duration-500 rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row justify-center items-stretch gap-6 reveal-on-scroll">
+          <button class="flex-1 px-10 py-6 border-2 border-ctem-blue text-ctem-blue font-black rounded-2xl hover:bg-ctem-blue hover:text-white transition-all uppercase tracking-widest text-sm">📅 Grade de Horários</button>
+          <button class="flex-1 px-10 py-6 border-2 border-ctem-blue text-ctem-blue font-black rounded-2xl hover:bg-ctem-blue hover:text-white transition-all uppercase tracking-widest text-sm">📄 Edital de Práticas</button>
+          <button class="flex-[1.5] px-10 py-6 bg-ctem-orange text-white font-black rounded-2xl hover:bg-ctem-dark transition-all shadow-lg uppercase tracking-widest text-sm">🚀 Submeter Proposta de Prática</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGACY -->
+    <section id="scientific" class="py-32 bg-ctem-dark relative overflow-hidden">
+      <div class="container mx-auto px-4 md:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-24">
+          <div class="lg:w-1/2 reveal-on-scroll">
+            <div class="text-ctem-turquoise font-black text-xs uppercase tracking-[0.4em] mb-4">Contribuição Científica</div>
+            <h2 class="font-montserrat text-4xl md:text-6xl font-black text-white mb-8 uppercase leading-[1.05] tracking-tighter">
+              Seu Nome na <br/><span class="text-ctem-orange">História Médica</span>
+            </h2>
+            <p class="text-blue-100/60 text-xl mb-10 leading-relaxed font-light">Apresentar um trabalho aqui é uma chancela de autoridade para o seu currículo.</p>
+            
+            <div class="glass-orange border-2 border-ctem-orange/30 rounded-3xl p-8 mb-12 flex items-center justify-between group hover:border-ctem-orange transition-all">
+              <div>
+                <p class="text-ctem-orange font-black text-3xl tracking-tighter">R$ 45,00</p>
+                <p class="text-white font-bold text-xs uppercase tracking-widest mt-1 opacity-50">Taxa de Submissão</p>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <a href="#" class="flex items-center gap-5 text-white hover:text-ctem-orange transition-all group bg-white/5 p-4 rounded-2xl border border-white/5 hover:border-ctem-orange/30">
+                <span class="w-12 h-12 rounded-xl bg-ctem-turquoise text-ctem-blue flex items-center justify-center font-black text-xl group-hover:bg-ctem-orange group-hover:text-white transition-colors">1</span>
+                <span class="font-bold text-lg tracking-tight">Edital nº 1 – Abertura e Normas</span>
+              </a>
+              <a href="#" class="flex items-center gap-5 text-white hover:text-ctem-orange transition-all group bg-white/5 p-4 rounded-2xl border border-white/5 hover:border-ctem-orange/30">
+                <span class="w-12 h-12 rounded-xl bg-ctem-turquoise text-ctem-blue flex items-center justify-center font-black text-xl group-hover:bg-ctem-orange group-hover:text-white transition-colors">2</span>
+                <span class="font-bold text-lg tracking-tight">Template Oficial (E-poster)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:w-1/2 w-full reveal-on-scroll">
+            <div class="relative space-y-8 before:absolute before:left-10 before:top-10 before:bottom-10 before:w-1 before:bg-gradient-to-b before:from-ctem-orange before:to-ctem-turquoise before:opacity-20">
+              <div class="relative pl-24 group">
+                <div class="absolute left-6 top-4 w-8 h-8 bg-ctem-dark border-4 border-ctem-orange rounded-full z-10 group-hover:bg-ctem-orange transition-colors shadow-[0_0_15px_rgba(233,122,63,0.5)]"></div>
+                <div class="glass-premium p-8 rounded-[2rem] border border-white/5 hover:border-ctem-orange/20 transition-all">
+                  <h4 class="text-white font-black text-2xl mb-2 uppercase tracking-tight">Edital</h4>
+                  <p class="text-blue-100/50 text-base leading-relaxed font-light">Leia atentamente as normas, prazos de submissão e regras de formatação.</p>
+                </div>
+              </div>
+              <div class="relative pl-24 group">
+                <div class="absolute left-6 top-4 w-8 h-8 bg-ctem-dark border-4 border-ctem-orange rounded-full z-10 group-hover:bg-ctem-orange transition-colors shadow-[0_0_15px_rgba(233,122,63,0.5)]"></div>
+                <div class="glass-premium p-8 rounded-[2rem] border border-white/5 hover:border-ctem-orange/20 transition-all">
+                  <h4 class="text-white font-black text-2xl mb-2 uppercase tracking-tight">Aprovação</h4>
+                  <p class="text-blue-100/50 text-base leading-relaxed font-light">Seu trabalho passará por uma rigorosa validação por banca acadêmica.</p>
+                </div>
+              </div>
+              <div class="relative pl-24 group">
+                <div class="absolute left-6 top-4 w-8 h-8 bg-ctem-dark border-4 border-ctem-orange rounded-full z-10 group-hover:bg-ctem-orange transition-colors shadow-[0_0_15px_rgba(233,122,63,0.5)]"></div>
+                <div class="glass-premium p-8 rounded-[2rem] border border-white/5 hover:border-ctem-orange/20 transition-all">
+                  <h4 class="text-white font-black text-2xl mb-2 uppercase tracking-tight">Apresentação</h4>
+                  <p class="text-blue-100/50 text-base leading-relaxed font-light">Apresente seu e-poster digital no sábado pela manhã.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="py-32 bg-white text-ctem-dark">
+      <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-20 reveal-on-scroll">
+          <div class="text-ctem-orange font-black text-xs uppercase tracking-[0.4em] mb-4">Experiências Reais</div>
+          <h2 class="font-montserrat text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter leading-none">
+            Quem viveu a experiência, <span class="text-ctem-blue">Recomenda.</span>
+          </h2>
+          <p class="text-slate-500 text-xl font-light">Veja o depoimento de acadêmicos que já participaram.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 reveal-on-scroll">
+          <!-- Short 1 -->
+          <div class="video-container aspect-[9/16] bg-slate-100 rounded-[2.5rem] overflow-hidden relative group cursor-pointer shadow-lg" data-video-id="vK8H6XyQf60">
+            <img src="https://img.youtube.com/vi/vK8H6XyQf60/hqdefault.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" alt="Depoimento">
+            <div class="absolute inset-0 bg-ctem-dark/40 group-hover:bg-ctem-dark/10 flex items-center justify-center">
+              <div class="play-btn w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-ctem-orange transition-all duration-500">
+                <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- Short 2 -->
+          <div class="video-container aspect-[9/16] bg-slate-100 rounded-[2.5rem] overflow-hidden relative group cursor-pointer shadow-lg" data-video-id="G96K7x-W8E4">
+            <img src="https://img.youtube.com/vi/G96K7x-W8E4/hqdefault.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" alt="Depoimento">
+            <div class="absolute inset-0 bg-ctem-dark/40 group-hover:bg-ctem-dark/10 flex items-center justify-center">
+              <div class="play-btn w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-ctem-orange transition-all duration-500">
+                <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- Short 3 -->
+          <div class="video-container aspect-[9/16] bg-slate-100 rounded-[2.5rem] overflow-hidden relative group cursor-pointer shadow-lg" data-video-id="9I-201-9U4U">
+            <img src="https://img.youtube.com/vi/9I-201-9U4U/hqdefault.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" alt="Depoimento">
+            <div class="absolute inset-0 bg-ctem-dark/40 group-hover:bg-ctem-dark/10 flex items-center justify-center">
+              <div class="play-btn w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-ctem-orange transition-all duration-500">
+                <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICADOS SECTION -->
+    <section id="certificados" class="py-32 bg-slate-50 text-ctem-dark border-t border-slate-100">
+      <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <div class="text-ctem-orange font-black text-xs uppercase tracking-[0.4em] mb-4">Acesso Permanente</div>
+          <h2 class="font-montserrat text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter leading-none">
+            Certificados
+          </h2>
+          <p class="text-slate-500 max-w-3xl mx-auto text-xl font-light">
+            Manteremos os certificados ativos de todas as edições para facilitar o acesso de nossos Congressistas. Selecione uma edição para emitir Certificados.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+          <!-- 2024 -->
+          <div class="glass-premium p-8 rounded-3xl border border-ctem-orange/20 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-ctem-orange font-black text-2xl mb-2">2024</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">VII CONGRESSO Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-orange text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-dark transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2023 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2023</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">VI CONGRESSO Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2022 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2022</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">V Encontro Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2021 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2021</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">IV Encontro Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2020 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2020</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">III Encontro Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2019 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2019</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">II Encontro Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+          <!-- 2018 -->
+          <div class="glass-premium p-8 rounded-3xl border border-slate-200 bg-white group hover:border-ctem-orange transition-all duration-500 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 font-black text-2xl mb-2 group-hover:text-ctem-orange transition-colors">2018</div>
+              <h4 class="text-ctem-dark font-bold text-lg leading-tight mb-4 uppercase">Encontro Tocantinense das Escolas Médicas</h4>
+            </div>
+            <button class="open-cert-modal w-full py-3 bg-ctem-blue text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-ctem-orange transition-colors">Emitir Certificado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOS SECTION -->
+    <section class="py-20 bg-slate-50">
+      <div class="container mx-auto px-4 md:px-8">
+        <div class="space-y-20">
+          <div class="text-center">
+            <h3 class="text-slate-400 font-bold uppercase tracking-[0.3em] text-xs mb-10">Realização</h3>
+            <div class="flex justify-center items-center gap-12 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+               <div class="flex items-center gap-4 text-ctem-blue">
+                 <div class="w-16 h-16 bg-ctem-blue text-white rounded-2xl flex items-center justify-center font-montserrat font-black text-2xl">CT</div>
+                 <span class="font-montserrat font-black text-3xl tracking-tighter uppercase">CTEM 2026</span>
+               </div>
+            </div>
+          </div>
+          <div class="text-center">
+            <h3 class="text-slate-400 font-bold uppercase tracking-[0.3em] text-xs mb-10">Patrocínio</h3>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-30 grayscale">
+              <div class="h-12 w-32 bg-slate-200 rounded-lg"></div>
+              <div class="h-12 w-32 bg-slate-200 rounded-lg"></div>
+              <div class="h-12 w-32 bg-slate-200 rounded-lg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-ctem-blue pt-20 pb-10 text-white">
+      <div class="container mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 mb-20">
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-white text-ctem-blue rounded-xl flex items-center justify-center font-montserrat font-black text-xl">CT</div>
+              <span class="font-montserrat font-black text-2xl uppercase tracking-tighter">CTEM 2026</span>
+            </div>
+            <p class="text-blue-100/60 leading-relaxed max-w-sm">O maior congresso médico do Tocantins focado em elevar o nível da prática e formação médica no Norte do país.</p>
+          </div>
+          <div class="space-y-6">
+            <h4 class="font-montserrat font-black text-xl uppercase tracking-tight">Suporte ao Congressista</h4>
+            <div class="space-y-4">
+              <p class="text-ctem-turquoise flex items-center gap-3">📞 (63) 99242-1841</p>
+              <p class="text-ctem-turquoise flex items-center gap-3">✉️ adm@medassina.com.br</p>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <h4 class="font-montserrat font-black text-xl uppercase tracking-tight">Newsletter</h4>
+            <div class="flex gap-2">
+              <input type="email" placeholder="Seu e-mail" class="bg-white/10 border border-white/10 rounded-lg px-4 py-2 flex-grow focus:outline-none focus:border-ctem-turquoise">
+              <button class="bg-ctem-turquoise text-ctem-blue px-4 py-2 rounded-lg font-bold">OK</button>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-10 text-center text-xs text-blue-100/40 uppercase font-bold tracking-[0.2em]">
+          <p>CTEM 2026 © Todos os direitos reservados. O Futuro da Medicina no Tocantins.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL DE CERTIFICADOS -->
+    <div id="cert-modal" class="fixed inset-0 z-[200] hidden flex items-center justify-center p-4 md:p-10">
+      <div class="absolute inset-0 modal-backdrop" onclick="closeCertModal()"></div>
+      <div class="relative w-full max-w-4xl glass-premium rounded-[2.5rem] overflow-hidden shadow-2xl animate-reveal border border-white/10">
+        <div class="p-6 bg-ctem-dark/50 flex justify-between items-center border-b border-white/5">
+          <h3 class="font-montserrat font-black text-xl text-white uppercase tracking-tight">Emissão de Certificado</h3>
+          <button onclick="closeCertModal()" class="text-white/50 hover:text-ctem-orange transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="w-full bg-white min-h-[500px] flex flex-col">
+          <iframe id="i186cd59941844f8fa8079df69e42eae3" src="https://web.eventogyn.com.br/event/cmed2025/attendee" scrolling="no" style="border: 0px; max-width: 100%; width: 100%;"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+      <div class="absolute right-full mr-6 top-1/2 -translate-y-1/2 bg-white text-ctem-dark px-6 py-3 rounded-2xl text-sm font-black shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0 whitespace-nowrap hidden md:block border border-slate-100">
+        <span class="text-ctem-orange">Olá!</span> Como podemos ajudar?
+      </div>
+      <a href="https://wa.me/5563992421841" target="_blank" rel="noopener noreferrer" class="w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-transform active:scale-95 flex items-center justify-center relative overflow-hidden group/btn" aria-label="WhatsApp">
+        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.591.899-6.233 2.541-1.642 1.642-2.541 3.913-2.541 6.233 0 1.056.208 2.083.619 3.057L3 21l3.057-.962c.974.411 2.001.619 3.057.619 4.832 0 8.761-3.929 8.761-8.761s-3.929-8.761-8.761-8.761zm4.814 11.232c-.198.557-1.168 1.037-1.613 1.103-.444.067-.889.067-2.618-.633-1.728-.7-2.846-2.454-2.932-2.57-.087-.116-.702-.931-.702-1.777 0-.845.444-1.261.602-1.427.159-.166.348-.208.463-.208.115 0 .23 0 .331.004.111.004.254-.043.398.3.144.343.492 1.196.536 1.282.043.086.072.186.015.3-.057.114-.086.186-.172.286-.086.1-.186.223-.266.301-.086.086-.176.18-.076.353.1.173.443.731.95 1.183.654.582 1.205.762 1.378.848.173.086.273.072.373-.043.1-.115.432-.5.547-.673.115-.173.23-.144.389-.086.159.058 1.009.476 1.182.563.173.086.288.13.332.202.043.072.043.414-.155.97z"/></svg>
+        <span class="absolute inset-0 rounded-full border-4 border-[#25D366] animate-ping opacity-25"></span>
+      </a>
+    </div>
+
+    <script src="https://web.eventogyn.com.br/node_modules/iframe-resizer/js/iframeResizer.min.js?2.81.1"></script>
+    <script>
+      // NAVBAR SCROLL EFFECT
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.remove('bg-transparent', 'py-8');
+          navbar.classList.add('bg-ctem-dark/80', 'backdrop-blur-xl', 'py-4', 'shadow-2xl', 'border-b', 'border-white/5');
+        } else {
+          navbar.classList.add('bg-transparent', 'py-8');
+          navbar.classList.remove('bg-ctem-dark/80', 'backdrop-blur-xl', 'py-4', 'shadow-2xl', 'border-b', 'border-white/5');
+        }
+      });
+
+      // COUNTDOWN
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 3);
+      
+      const updateCountdown = () => {
+        const now = new Date();
+        const diff = targetDate - now;
+        
+        if (diff <= 0) return;
+        
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        
+        document.getElementById('days').innerText = String(d).padStart(2, '0');
+        document.getElementById('hours').innerText = String(h).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+      };
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // REVEAL ON SCROLL
+      const observerOptions = { threshold: 0.1 };
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+      // VIDEO PLAY LOGIC
+      document.querySelectorAll('.video-container').forEach(container => {
+        container.addEventListener('click', () => {
+          const videoId = container.getAttribute('data-video-id');
+          container.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="YouTube Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        });
+      });
+
+      // MODAL LOGIC
+      const modal = document.getElementById('cert-modal');
+      
+      function openCertModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        // Reiniciar redimensionamento caso necessário
+        if (window.iFrameResize) {
+          iFrameResize({ log: true }, "#i186cd59941844f8fa8079df69e42eae3");
+        }
+      }
+
+      function closeCertModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // Adicionar listener para os botões de certificado
+      document.querySelectorAll('.open-cert-modal').forEach(btn => {
+        btn.onclick = openCertModal;
+      });
+
+      // Inicializar redimensionador do iframe
+      window.onload = function() {
+        if (window.iFrameResize) {
+          iFrameResize({ log: true }, "#i186cd59941844f8fa8079df69e42eae3");
+        }
+      };
+    </script>
+</body>
+</html>

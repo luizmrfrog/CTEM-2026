@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTEM 2026 - O Futuro da Medicina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'ctem-dark': '#0B1447',
+              'ctem-blue': '#194F89',
+              'ctem-orange': '#E97A3F',
+              'ctem-turquoise': '#76D5D1',
+              'ctem-navy-light': '#1e2b6e',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              montserrat: ['Montserrat', 'sans-serif'],
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 4s ease-in-out infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'reveal': 'reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'glow': 'glow 3s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+              },
+              reveal: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(233, 122, 63, 0.3)' },
+                '50%': { boxShadow: '0 0 40px rgba(233, 122, 63, 0.6)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0B1447;
+        color: white;
+        overflow-x: hidden;
+      }
+      
+      /* Glassmorphism Variants */
+      .glass-premium {
+        background: rgba(11, 20, 71, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(233, 122, 63, 0.2);
+      }
+      
+      .glass-light {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-orange {
+        background: rgba(233, 122, 63, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(233, 122, 63, 0.3);
+      }
+
+      .text-glow-orange {
+        text-shadow: 0 0 15px rgba(233, 122, 63, 0.5);
+      }
+
+      /* Scroll Reveal Classes */
+      .reveal-on-scroll {
+        opacity: 0;
+      }
+      .reveal-on-scroll.active {
+        animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Custom button pulse for orange */
+      @keyframes pulse-orange {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 122, 63, 0.7); }
+        70% { transform: scale(1.03); box-shadow: 0 0 0 20px rgba(233, 122, 63, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 122, 63, 0); }
+      }
+      .btn-pulsing-orange {
+        animation: pulse-orange 2s infinite;
+      }
+
+      /* Tech grid pattern background */
+      .bg-grid {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(233, 122, 63, 0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(233, 122, 63, 0.05) 1px, transparent 1px);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Simple observer for reveal animations
+      const observerOptions = { threshold: 0.1 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      // Periodically check for new elements if dynamically rendered
+      setInterval(() => {
+        document.querySelectorAll('.reveal-on-scroll:not(.active)').forEach(el => observer.observe(el));
+      }, 500);
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

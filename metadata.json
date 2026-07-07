@@ -1,0 +1,9 @@
+{
+  "name": "CTEM 2026 - Congresso Tocantinense das Escolas Médicas",
+  "description": "Landing page de alta conversão para o maior congresso médico do Tocantins, focada em estudantes e profissionais de medicina.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
